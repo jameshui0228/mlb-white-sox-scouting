@@ -1,0 +1,11 @@
+# Python / OS
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+.env
+
+# Large raw pitch-by-pitch exports (reproducible via scripts/)
+data/mlb_raw/
+*.parquet

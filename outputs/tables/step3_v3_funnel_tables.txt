@@ -1,0 +1,265 @@
+=== [STAGE 1A] HAWK-EYE CAMERA ZERO-OFFSET (N=563 paired seasons, 100% Variance Preserved) ===
+          feature  N_pairs  offset_mlb_minus_aaa  r_paired  sd_aaa_before  sd_aaa_after
+          fb_velo      563              0.288268  0.953079       2.665484      2.665484
+         max_velo      563              0.222735  0.961584       2.526782      2.526782
+          fb_spin      563             16.559503  0.889539     166.880942    166.880942
+         brk_spin      563             30.235346  0.927182     243.195624    243.195624
+        spin_rate      563             18.996448  0.953070     188.792388    188.792388
+release_extension      563              0.092931  0.981078       0.397338      0.397338
+    release_pos_z      563             -0.048330  0.984357       0.488380      0.488380
+        abs_rel_x      563             -0.001368  0.971733       0.732447      0.732447
+        arm_angle      563              0.314742  0.990387      12.516966     12.516966
+          plate_z      563              0.045382  0.739821       0.169469      0.169469
+        fb_ivb_in      563              0.323077  0.904758       3.748350      3.748350
+     fb_hb_arm_in      563              0.299998  0.923701       3.748771      3.748771
+       brk_ivb_in      563             -0.233744  0.796237       4.154398      4.154398
+  brk_hb_glove_in      563              0.305096  0.866087       4.574892      4.574892
+        os_ivb_in      563              1.499989  0.721268       4.546464      4.546464
+     os_hb_arm_in      563             -0.301698  0.678043       3.911236      3.911236
+
+2023-2025 MLB Train Median Arm Angle = 39.30 deg | Slot-iVB Regression: iVB = 6.198 + 0.2092 * arm_angle (r=0.632)
+
+=== [STAGE 1B] VARIANCE-PRESERVING DOMAIN ADAPTATION VS OLS COLLAPSE (N=419 Call-Up Pairs) ===
+                 metric   N    mu_AAA   sd_AAA    mu_MLB   sd_MLB  delta_mean  sd_ratio  r_paired  ols_collapsed_sd  ols_var_collapse_pct  vp_preserved_sd  r_vp_vs_quantile
+              k_percent 419 25.008831 5.448137 20.438425 5.125616   -4.570406  0.940802  0.475453          2.436990             77.394446         5.125616          0.997489
+             bb_percent 419  9.605251 3.201924  9.378043 3.358919   -0.227208  1.049032  0.527674          1.772415             72.155983         3.358919          0.997624
+     swing_miss_percent 419 27.900000 4.924477 23.774463 4.910904   -4.125537  0.997244  0.597492          2.934224             64.300368         4.910904          0.997387
+              swstr_pct 419 13.166387 2.363438 11.178141 2.401693   -1.988246  1.016186  0.553612          1.329605             69.351413         2.401693          0.997329
+barrels_per_bbe_percent 419  5.908342 2.525486  8.410656 3.197732    2.502314  1.266185  0.169936          0.543408             97.112189         3.197732          0.995612
+        hardhit_percent 419 35.714764 5.624030 40.366437 5.618492    4.651674  0.999015  0.170868          0.960020             97.080413         5.618492          0.993715
+                  xwoba 419  0.289473 0.030996  0.330527 0.037525    0.041055  1.210640  0.145111          0.005445             97.894269         0.037525          0.997778
+                 gb_pct 419 43.772386 7.921475 40.599318 8.178092   -3.173068  1.032395  0.564959          4.620283             68.082188         8.178092          0.996229
+             strike_pct 419 63.240992 2.590282 63.319529 2.832513    0.078538  1.093515  0.499537          1.414945             75.046282         2.832513          0.995486
+           hbp_wp_100bf 419  2.510550 1.593630  2.160534 1.451877   -0.350016  0.911051  0.276505          0.401451             92.354502         1.451877          0.987795
+               ERA_surf 279  4.201470 1.603608  5.013369 1.799415    0.811900  1.122104  0.242732          0.436776             94.108095         1.799415          0.994834
+
+=== [STAGE 1C] EMPIRICAL BAYES STABILIZATION CONSTANTS (2023-2025 YoY Pairs) ===
+                feature  N_yoy_pairs    harm_BF    r_YoY       k0_BF  prior_2026
+              k_percent          750 250.036413 0.634912  143.776441   22.367136
+             bb_percent          750 250.036413 0.487683  262.666760    8.754171
+              swstr_pct          750 250.036413 0.671533  122.300232   11.999019
+barrels_per_bbe_percent          750 250.036413 0.238157  799.843126    7.597825
+        hardhit_percent          750 250.036413 0.345456  473.749646   38.518218
+                 gb_pct          750 250.036413 0.718404   98.007768   41.721095
+             strike_pct          750 250.036413 0.586370  176.377350   64.026209
+           hbp_wp_100bf          750 250.036413 0.424517  338.953619    1.966088
+            ERA_surface          750 250.036413 0.161714 1296.123928    4.119802
+
+=== [STAGE 2A] MODEL A (31 Pure Hawk-Eye Physics -> FanGraphs Stuff+) OUT-OF-TIME BENCHMARK ===
+Train (2023-2025): N=1775 | Out-of-Time Validation (2026): N=597
+  Ridge (L2 Linear)      | RMSE = 5.6732 | R2 = 0.5588 | Spearman rho = 0.7611
+  Random Forest          | RMSE = 5.5042 | R2 = 0.5847 | Spearman rho = 0.7690
+  LightGBM (Selected)    | RMSE = 4.5679 | R2 = 0.7139 | Spearman rho = 0.8523
+
+Top 12 Model A Pure Physics |SHAP| Drivers (%):
+  max_velo              :  25.66%
+  is_lhp                :  10.30%
+  brk_hb_glove_in       :   5.52%
+  fb_ivb_slot_resid     :   5.33%
+  fb_ivb_in             :   5.02%
+  vert_os_share         :   4.42%
+  abs_rel_x             :   3.92%
+  fb_velo               :   3.77%
+  spin_rate             :   3.45%
+  deformed_fb_share     :   3.14%
+  hb_spread_in          :   2.67%
+  ff_share              :   2.44%
+
+=== [STAGE 2B] MODEL B (Season t -> Season t+1 Run Prevention) OUT-OF-TIME BENCHMARK ===
+Total Consecutive Pairs (IP>=20): N=1102 | Train (23->24, 24->25): N=728 | Out-of-Time Val (25->26): N=374
+CV-Optimal Ridge alpha = 300 | CV-Optimal Stack Weight a_LGBM = 0.20, (1-a)_Ridge = 0.80
+  Naive Lag-1 comp_RA9(t)        | RMSE = 0.9003 | R2 = -0.1762 | Spearman rho = 0.3727
+  Random Forest                  | RMSE = 0.7315 | R2 = 0.2234 | Spearman rho = 0.4771
+  LightGBM (Shallow Regularized) | RMSE = 0.7217 | R2 = 0.2440 | Spearman rho = 0.5122
+  Ridge (L2 alpha=300)           | RMSE = 0.6962 | R2 = 0.2966 | Spearman rho = 0.5300
+  CV-Stacked (LightGBM + Ridge)  | RMSE = 0.6980 | R2 = 0.2929 | Spearman rho = 0.5310
+
+Empirical Constants: Replacement RA9 = 5.093 | Call-Up Mean ERA = 5.013 | Pitches/9 = 149.14 | Pitch RV EB k0 = 991.0 pitches
+
+=== [STAGE 1D] TRADITIONAL MULTI-AND HARD CUTOFF CLIFF (925 -> 0) ===
+  Counts: [925, 251, 64, 16, 4, 0]
+
+=== [STAGE 3A] WORKLOAD-NEUTRAL SHAP-WEIGHTED PCA(5) + CLUSTERING MODEL SELECTION (N=597) ===
+PCA(5) Cumulative Explained Variance = 74.34% | Ratios = [np.float64(34.65), np.float64(14.73), np.float64(9.17), np.float64(8.35), np.float64(7.44)]
+  K=3: Spherical GMM BIC = 2141.0 | Sil(GMM) = 0.1701 | Sil(K-Means) = 0.1721
+  K=4: Spherical GMM BIC = 2128.3 | Sil(GMM) = 0.1799 | Sil(K-Means) = 0.1798
+  K=5: Spherical GMM BIC = 2141.1 | Sil(GMM) = 0.1647 | Sil(K-Means) = 0.1878
+  K=6: Spherical GMM BIC = 2123.3 | Sil(GMM) = 0.1526 | Sil(K-Means) = 0.1791
+
+=== [STAGE 3B] K=4 SPHERICAL GMM ARCHETYPE PROFILES & 2026 CWS IP CONCENTRATION ===
+ cluster_id  N_mlb  cws_n     cws_ip  cws_ip_pct  mean_ra9_adj  mean_stuff  mean_velo  mean_k_eb  mean_bb_eb  mean_gb_eb  mean_hh_eb  mean_slot_esc
+          1    181      6 386.666667   27.771128      4.520673   96.249755  92.242285  19.335790    8.411310   41.168394   39.541838       8.862431
+          3    135      6 444.666667   31.936797      4.123912  106.661857  94.638121  21.555356    8.865801   45.533740   39.274045      11.751852
+          0    185      6 228.666667   16.423270      4.089398  100.764493  93.875484  23.619827    8.856138   39.448195   39.155557       8.952973
+          2     96      4 332.333333   23.868805      3.480221  110.921761  96.229384  27.375063    8.396976   41.917073   38.724274       9.564583
+Worst Run-Prevention Cluster: C1 (RA9_adj=4.521, CWS IP=27.77%) | Combined Bottom-2 Below-Average Clusters CWS IP Share = 59.71%
+
+=== [STAGE 3C] 5-GATE DATA-MINING FUNNEL COUNTS ===
+                                                stage  total  MLB_only  Shuttle  Pure_AAA
+                 Gate 0: Unified Universe (MLB U AAA)   1213       383      266       564
+         Gate 1: Sample Floor (MLB>=15 or AAA>=30 IP)   1002       375      259       368
+           Gate 2: Non-CWS & Ex-CWS Retread Exclusion    925       346      237       342
+         Gate 3: Medical & Velo Stability (>-2.0 mph)    795       292      209       294
+ Gate 4: Cost <=$4.5M, Age 22-29 & Untouchable Filter    318        18      104       196
+Gate 5: GMM Regressive Cluster Pruning (P_reg < 0.50)    156        12       57        87
+
+=== [STAGE 3D] ALL 20 FEATURES: VIF, MODEL B |SHAP| WEIGHTS (w_SHAP), CWS DEFICIT (g_CWS) & COMBINED WEIGHTS (u_j) ===
+                   feature      VIF  w_SHAP_pct  mu_Top10_z  mu_CWS_z  g_CWS_z  u_match_pct
+              k_percent_eb 3.235234   25.213672    0.107539 -0.239035 0.346574    36.841485
+            stuff_phys_hat 3.300688   14.675762    0.398061  0.422371 0.000000     0.000000
+                 gb_pct_eb 2.122618   11.303172    0.008684 -0.338242 0.346926    16.532648
+             strike_pct_eb 3.212832    6.219180    0.113921 -0.160245 0.274166     7.188711
+         release_extension 1.084168    6.193956   -0.046692 -0.004365 0.000000     0.000000
+                 fb_os_gap 2.595377    5.684658    0.059477 -0.345325 0.404803     9.701805
+             ivb_spread_in 1.604768    4.814588    0.010238  0.127344 0.000000     0.000000
+           arsenal_entropy 2.701748    4.262422    0.346796  0.612974 0.000000     0.000000
+              swstr_pct_eb 3.549960    4.090099    0.121487 -0.413112 0.534599     9.218646
+             bb_percent_eb 3.079419    3.919806    0.069379 -0.214033 0.283412     4.683687
+        hardhit_percent_eb 1.544671    3.580160    0.462950 -0.112141 0.575090     8.680469
+           vert_os_drop_in 2.966447    1.974496    0.313484  0.066328 0.247156     2.057467
+                   fb_velo 2.861088    1.531690    0.194296  0.237052 0.000000     0.000000
+barrels_per_bbe_percent_eb 1.703616    1.433073    0.397275  0.247243 0.150031     0.906475
+              hb_spread_in 1.779636    1.356591    0.193457  0.227595 0.000000     0.000000
+         deformed_fb_share 2.491745    1.346810    0.146955  0.040569 0.106386     0.604083
+         kinematic_vaa_deg 2.767591    0.824162    0.121853  0.038103 0.083749     0.291004
+           slot_escape_deg 1.848937    0.710671   -0.072507 -0.094373 0.021866     0.065516
+           hbp_wp_100bf_eb 1.355904    0.629979    0.320611 -0.894745 1.215356     3.228006
+         fb_ivb_slot_resid 3.617719    0.235053    0.127757  0.269357 0.000000     0.000000
+
+=== [STAGE 3E] UNIFORM CWS ENVIRONMENTAL REGRESSION PARAMETERS ===
+Rate Field 2026 HR PF = 104 (RHB=105, LHB=102) | 50% Home HR Multiplier = +0.0200
+Empirical HR/9 Fit: -1.460 + +0.3883*Barrel%_eb + -0.0127*GB%_eb | d(ERA)/d(HR/9) = 1.700 | Mean HR/9 = 1.160
+CWS 2026 Infield OAA = +12 (FRP = +8.0 runs over 1503.7 IP -> +0.0479 runs/9)
+CWS 2026 Catcher Blocking = -23 BAA (-6.0 runs over 1503.7 IP -> +0.0359 penalty runs/9)
+
+=== [STAGE 4A] SHANNON ENTROPY WEIGHTS & EQUAL-VS-ENTROPY CONCORDANCE ===
+Equal Weights = [0.3333 0.3333 0.3333] | Shannon Entropy Weights = [0.4016 0.3046 0.2939]
+Equal vs Entropy TOPSIS Spearman rho = 0.9841 | Total Pareto-Optimal Candidates = 13 / 156
+
+=== [STAGE 4B] MONTE CARLO N=1000 SIMULTANEOUS PERTURBATION ROBUSTNESS ===
+Mean Rank Spearman rho = 0.9652 +/- 0.0257 (Min = 0.8458, Max = 0.9985)
+
+=== [STAGE 4C] UNIFIED TOPSIS TOP 18 LEADERBOARD (MLB + SHUTTLE + AAA FAIR COMPETITION) ===
+ rank_equal  rank_entropy  role_rank      player_name org_team Throws  age_2026 level_cat        pitcher_role            acq_channel  est_2027_cost_m  control_years  ip_mlb_2026  ip_aaa_2026   fb_velo  release_extension  stuff_phys_hat  stuff_tto_adj  k_percent_eb  bb_percent_eb  gb_pct_eb  ra9_cws_2027  hidden_gem_residual_ra9   dead_pitch_label  proj_war_2027_dm  dim1_cws_gap_match  dim2_intrinsic_upside  dim3_surplus_feasibility  topsis_equal  topsis_entropy  is_pareto_optimal  mc_p05_rank  mc_p95_rank  mc_top5_pct  mc_top10_pct  mc_role_top1_pct
+          1             2          1    Brandon White      MIA      R        26       AAA                  SP   Rule 5 Draft ($100K)              0.8            6.0          0.0         72.2 95.907091           7.412931      103.997302     104.549574     20.896554       7.475265  35.331931      3.961479                 1.680783 CH(-6.27,EB:-1.26)          1.545944            0.368950               0.910128                  1.640037     82.604228       79.779322               True            1           10         84.4          95.3             100.0
+          2             1          1    Cade Winquest      STL      R        26   Shuttle         Leverage RP  MLB Buy-Low / Shuttle              0.8            6.0         13.2         39.2 94.502133           6.934437      102.400956      99.390969     26.537248       9.190791  47.090453      3.467090                 1.697831 CU(-2.70,EB:-0.17)          0.754072            1.267588               0.899882                  0.698931     80.753059       82.585109               True            1            4         98.9         100.0              80.4
+          3             4          2     Yovanny Cruz      WSH      R        27   Shuttle         Leverage RP  MLB Buy-Low / Shuttle              0.8            6.0         16.0         42.2 99.565393           6.180988      118.083629     114.918934     24.032739       9.496069  39.132380      3.541081                 1.465968 FS(-0.32,EB:-0.01)          0.729528            0.601891               1.234790                  0.669761     78.397568       78.028488               True            2            8         90.3          97.3              17.5
+          4             6          3       Alex Hoppe      BAL      R        27   Shuttle         Leverage RP   Blocked AAA (40-Man)              0.8            6.0         42.2         17.0 98.384525           6.453864      110.941578     107.754055     23.426238      10.425451  48.833445      3.717837                 1.159219               None          0.602139            0.706128               1.216227                  0.518365     76.999104       77.426508               True            2           10         72.5          96.4               2.1
+          5             3          4    Roddery Muñoz      HOU      R        26       AAA         Leverage RP Out-of-Options (0 Opt)              0.8            6.0          0.0         53.0 94.285652           6.142931      101.324486      98.091974     25.968044       8.846525  47.800356      3.602743                 1.646188 FF(-3.03,EB:-0.41)          0.659895            1.244735               0.560672                  0.587005     75.931530       78.259554              False            2           12         58.9          91.1               0.0
+          6             5          5     Logan VanWey      HOU      R        27   Shuttle         Leverage RP  MLB Buy-Low / Shuttle              0.8            6.0         12.2         51.0 92.812727           6.725861      102.820235      99.610283     24.107709       7.215930  39.421351      3.673788                 1.446088 SI(-4.07,EB:-0.18)          0.651994            1.174751               0.541970                  0.577615     75.334961       77.572968              False            3           13         29.0          86.7               0.0
+          7             7          1     Wilber Dotel      PIT      R        24   Shuttle Multi-Inning / Bulk  MLB Buy-Low / Shuttle              0.8            6.0         42.1         36.0 96.432493           6.742396      106.052086     104.331430     20.375894       8.848661  40.551734      3.950710                 1.051732 FS(-3.13,EB:-0.16)          0.679792            0.819455               0.647810                  0.537442     74.013563       75.312484              False            7           13          0.7          76.9              82.5
+          8            16          6       Wyatt Olds      BOS      R        27   Shuttle         Leverage RP   Blocked AAA (40-Man)              0.8            6.0         15.2         50.2 95.193646           6.489204      109.441414     106.481610     26.154036      10.530207  40.213262      3.715184                 1.519103 FC(-2.01,EB:-0.27)          0.629029            0.157753               1.370424                  0.550322     73.802268       72.151253               True            5           31         23.7          57.3               0.0
+          9             8          7       Craig Yoho      CLE      R        27   Shuttle         Leverage RP   Blocked AAA (40-Man)              0.8            6.0         38.1         23.0 93.306775           6.960977       99.263586      96.209214     25.125819       8.986051  41.395264      3.594480                 1.375565 FC(-3.40,EB:-0.25)          0.703224            0.912956               0.510562                  0.565290     73.564735       75.239389              False            7           17          1.3          60.4               0.0
+         10            12          8 Spencer Giesting      ARI      L        25       AAA         Leverage RP   Rule 5 Draft ($100K)              0.8            6.0          0.0         52.2 91.482829           6.942931      105.825414     103.271072     23.039538       9.853176  41.006197      3.858525                 1.240683               None          0.499139            0.399249               1.268346                  0.395954     73.410854       73.067838               True            5           25         11.5          55.4               0.0
+         11            10          9   Robby Ahlstrom      TEX      L        27   Shuttle         Leverage RP  MLB Buy-Low / Shuttle              0.8            6.0         37.0         30.1 94.686202           6.359642      104.443424     101.267371     21.894673       8.329517  40.780618      3.805153                 1.220594 CH(-1.50,EB:-0.14)          0.564994            0.911743               0.503373                  0.474220     72.313213       74.194498              False            9           19          0.0          17.8               0.0
+         12            13         10     Seth Johnson      ATH      R        28   Shuttle         Leverage RP Out-of-Options (0 Opt)              0.8            6.0         33.2         34.1 97.682731           6.426642      108.597542     105.529005     25.175788      10.070320  40.717599      3.723194                 1.243512 CU(-0.41,EB:-0.01)          0.646378            0.678794               0.499362                  0.570941     72.093640       73.059991              False           11           21          0.0           2.0               0.0
+         13            14         11    Franco Aleman      CLE      R        26   Shuttle         Leverage RP   Blocked AAA (40-Man)              0.8            6.0         22.1         34.0 96.428218           6.774897      102.716287      99.529104     27.402163       8.370037  33.956454      3.606246                 1.256364               None          0.671514            0.672709               0.460448                  0.600814     72.018053       72.948179              False           11           23          0.0           4.2               0.0
+         14             9         12      Cole Wilcox      SEA      R        27   Shuttle         Leverage RP   Blocked AAA (40-Man)              0.8            6.0         27.0         19.2 96.538857           6.341146      100.964417      97.912574     23.239271       9.838261  46.296982      3.757372                 1.273844 SI(-3.10,EB:-0.23)          0.523064            1.326872               0.361134                  0.351177     71.159792       74.265637               True            5           26          5.4          21.3               0.0
+         15            11         13     David Morgan       SD      R        27   Shuttle         Leverage RP  MLB Buy-Low / Shuttle              0.8            6.0         33.1         18.2 97.528334           6.061319      109.469390     106.291591     22.253882       9.372551  47.494272      3.608258                 1.386364 CU(-0.60,EB:-0.07)          0.648205            1.152038               0.710950                  0.141148     70.846143       73.735999              False            6           28          3.1          26.2               0.0
+         16            22         14     Carlos Duran       KC      R        25       AAA         Leverage RP   Blocked AAA (40-Man)              0.8            6.0          0.0         54.1 96.414895           6.522931      105.529090     102.417896     25.067532      11.595812  37.436822      3.886985                 1.287615 SI(-0.71,EB:-0.12)          0.493666            0.392364               0.847213                  0.389450     70.827817       70.829828              False            9           29          0.0          11.7               0.0
+         17            15         15      Blake Holub      MIL      R        28       AAA         Leverage RP   Rule 5 Draft ($100K)              0.8            6.0          0.0         55.2 95.182816           7.042931      103.363528     100.252239     22.974815       8.699415  46.758354      3.766735                 1.226871               None          0.550506            0.859530               0.400737                  0.457002     70.754272       72.655884              False           13           25          0.0           0.0               0.0
+         18            21          2      Alec Gamboa      BOS      L        29   Shuttle Multi-Inning / Bulk   Blocked AAA (40-Man)              0.8            6.0         33.0         51.1 94.552438           6.486312      104.736032     102.917582     19.165520       7.634092  49.008851      3.862118                 1.026060 CH(-2.21,EB:-0.17)          0.878546            0.735742               0.021554                  0.846863     70.033569       71.283804               True            7           46          2.4          14.1               8.9
+
+=== [STAGE 4D] EXACT 0-1 INTEGER LINEAR PROGRAMMING (ILP) PORTFOLIO SOLUTIONS ===
+  Primary ILP (1 Pure AAA + 2 Stage-1 MLB>=15 IP Floor, 1 SP + 1 Bulk + 1 RP, <=$4.5M):
+    Sum C* = 235.02 | Payroll = $2.40M | Proj 2027 WAR = 2.96 | Combined Control = 18.0 yrs
+    Targets = ['#1 Brandon White (SP, AAA, C*=82.60)', '#7 Wilber Dotel (Multi-Inning / Bulk, Shuttle, C*=74.01)', '#3 Yovanny Cruz (Leverage RP, Shuttle, C*=78.40)']
+  Sensitivity A (1 Pure AAA + >=1 MLB>=15 IP, Unconstrained 2nd Slot):
+    Sum C* = 237.37 | Payroll = $2.40M | Proj 2027 WAR = 2.98 | Combined Control = 18.0 yrs
+    Targets = ['#1 Brandon White (SP, AAA, C*=82.60)', '#7 Wilber Dotel (Multi-Inning / Bulk, Shuttle, C*=74.01)', '#2 Cade Winquest (Leverage RP, Shuttle, C*=80.75)']
+  Sensitivity B (1 Pure AAA + 2 Deep MLB>=30 IP Floor):
+    Sum C* = 233.62 | Payroll = $2.40M | Proj 2027 WAR = 2.83 | Combined Control = 18.0 yrs
+    Targets = ['#1 Brandon White (SP, AAA, C*=82.60)', '#7 Wilber Dotel (Multi-Inning / Bulk, Shuttle, C*=74.01)', '#4 Alex Hoppe (Leverage RP, Shuttle, C*=77.00)']
+
+=== [STAGE 4E] FULL PROFILE OF FINAL 3 PORTFOLIO TARGETS + TOP PARETO ALTERNATES (#2, #4) ===
+                                               0                      1                      2                     3                      6
+rank_equal                                     1                      2                      3                     4                      7
+rank_entropy                                   2                      1                      4                     6                      7
+role_rank                                      1                      1                      2                     3                      1
+player_name                        Brandon White          Cade Winquest           Yovanny Cruz            Alex Hoppe           Wilber Dotel
+player_id                                 681449                 685464                 672442                695380                 696062
+org_team                                     MIA                    STL                    WSH                   BAL                    PIT
+Throws                                         R                      R                      R                     R                      R
+age_2026                                      26                     26                     27                    27                     24
+level_cat                                    AAA                Shuttle                Shuttle               Shuttle                Shuttle
+pitcher_role                                  SP            Leverage RP            Leverage RP           Leverage RP    Multi-Inning / Bulk
+acq_channel                 Rule 5 Draft ($100K)  MLB Buy-Low / Shuttle  MLB Buy-Low / Shuttle  Blocked AAA (40-Man)  MLB Buy-Low / Shuttle
+roster40                                       N                      Y                      Y                     Y                      Y
+roster_slot_type                          off-sp                 mlb-bp                 mlb-bp                off-rp                 mlb-bp
+depth_role                                   AAA                    MID                    MID                   AAA                    MID
+options_raw                                   R5                      3                      2                     2                      2
+options_remaining                            NaN                    3.0                    2.0                   2.0                    2.0
+optioned_count_2026                            0                      0                      3                     2                      5
+dfa_waiver_count_25_26                         0                      1                      0                     0                      0
+est_2027_cost_m                              0.8                    0.8                    0.8                   0.8                    0.8
+control_years                                6.0                    6.0                    6.0                   6.0                    6.0
+ip_mlb_2026                                  0.0                   13.2                   16.0                  42.2                   42.1
+g_mlb_2026                                   0.0                   11.0                   17.0                  42.0                   22.0
+gs_mlb_2026                                  0.0                    0.0                    0.0                   0.0                    2.0
+era_mlb_2026                                 NaN                3.95122               5.062501              4.429688               4.464567
+fip_mlb_2026                                 NaN               3.685042               4.912176              3.427801               3.217786
+siera_mlb_2026                               NaN               3.791976               4.509595              3.639899               3.759541
+sp_stuff_mlb_obs                             NaN              86.772735             116.162969            113.761265             102.128166
+ip_aaa_2026                                 72.2                   39.2                   42.2                  17.0                   36.0
+era_aaa_2026                            6.108033               4.591837               3.412322              2.647059                    4.5
+fip_aaa_2026                            4.944424               3.359658               3.696645              3.665873               4.152375
+gs_total_2026                               16.0                    0.0                    0.0                   0.0                    7.0
+g_total_2026                                17.0                   44.0                   55.0                  57.0                   34.0
+ip_per_g_2026                           4.247059               1.190909               1.058182              1.038596               2.297059
+fb_velo                                95.907091              94.502133              99.565393             98.384525              96.432493
+max_velo                               95.922735              95.742663              99.578153             98.488904              98.075978
+velo_yoy_delta                               0.0                    0.0                    0.0              2.531614                    0.0
+release_extension                       7.412931               6.934437               6.180988              6.453864               6.742396
+arm_angle                              33.614742              42.533565              31.830004             50.441797              41.576308
+slot_escape_deg                         5.685258               3.233565               7.469996             11.141797               2.276308
+kinematic_vaa_deg                      -5.032421               -4.29119              -5.291166             -4.998528              -4.665434
+fb_ivb_in                              16.043077              13.934139              13.126095             14.408848              16.242261
+fb_ivb_slot_resid                       2.814425               -1.15994               0.270731             -2.339286               1.348398
+vert_os_share                          19.514107               1.715134               6.180181               0.08801               8.491082
+vert_os_drop_in                        10.703088                    0.0               9.933026                   0.0              10.486006
+fb_os_gap                              11.118824                    0.0              10.412429                   0.0               8.212927
+deformed_fb_share                       5.407524              33.115253               7.079989              25.35729               21.99324
+ivb_spread_in                              13.68              25.551312              11.231538             17.101132               14.09551
+hb_spread_in                               20.16                21.6019              15.281538                17.616              18.699592
+arsenal_entropy                          1.29548               1.416569               1.041494              1.112514               1.295126
+stuff_phys_hat                        103.997302             102.400956             118.083629            110.941578             106.052086
+stuff_tto_adj                         104.549574              99.390969             114.918934            107.754055              104.33143
+k_percent_eb                           20.896554              26.537248              24.032739             23.426238              20.375894
+bb_percent_eb                           7.475265               9.190791               9.496069             10.425451               8.848661
+swstr_pct_eb                           12.500967              11.775469              15.033214             12.018169               11.56089
+strike_pct_eb                           66.95287              63.219317              64.210621             61.723259              64.504247
+gb_pct_eb                              35.331931              47.090453               39.13238             48.833445              40.551734
+barrels_per_bbe_percent_eb              7.881972                6.76114               7.763832              6.732276               6.740058
+hardhit_percent_eb                     40.437879              36.978718              39.720499             38.427324              39.572479
+hbp_wp_100bf_eb                         1.908325                2.32369               2.927421              3.196402               1.507762
+y_hat_tto_adj_2027                      3.925809               3.637376               3.690315              3.893155               4.049775
+y_hat_2027                              3.958924               3.490773               3.535907              3.737595               3.968219
+delta_ra9_park                           -0.0003              -0.020181              -0.003503             -0.021316              -0.017632
+delta_ra9_def                           0.007333              -0.006162               0.002971             -0.008163               0.001342
+delta_ra9_catch                        -0.004478               0.002661               0.005706               0.00972              -0.001219
+delta_ra9_cws_env                       0.002555              -0.023683               0.005174             -0.019758              -0.017509
+ra9_cws_2027                            3.961479                3.46709               3.541081              3.717837                3.95071
+market_era_perceived                    5.092978               5.064477                4.98089              4.896815               4.996874
+underval_era_gap_ra9                    1.134055               1.573704               1.444983              1.159219               1.028655
+dead_pitch_ra9_gain                     0.546728               0.124127               0.020986                   0.0               0.023078
+dead_pitch_label              CH(-6.27,EB:-1.26)     CU(-2.70,EB:-0.17)     FS(-0.32,EB:-0.01)                  None     FS(-3.13,EB:-0.16)
+hidden_gem_residual_ra9                 1.680783               1.697831               1.465968              1.159219               1.051732
+proj_ip_2027_cap                       94.987683              58.313018              60.668291             61.074372              75.013057
+proj_war_2027_dm                        1.545944               0.754072               0.729528              0.602139               0.679792
+surplus_value_m                        11.567549               5.232579               5.036225              4.017115                4.63834
+surplus_ratio                          14.459437               6.540724               6.295281              5.021394               5.797925
+gmm_cluster                                    0                      0                      2                     3                      3
+prob_regressive_cluster                  0.01286               0.000541               0.000002              0.000206                0.18428
+dim1_cws_gap_match                       0.36895               1.267588               0.601891              0.706128               0.819455
+dim2_intrinsic_upside                   0.910128               0.899882                1.23479              1.216227                0.64781
+dim3_surplus_feasibility                1.640037               0.698931               0.669761              0.518365               0.537442
+topsis_equal                           82.604228              80.753059              78.397568             76.999104              74.013563
+topsis_entropy                         79.779322              82.585109              78.028488             77.426508              75.312484
+is_pareto_optimal                           True                   True                   True                  True                  False
+mc_p05_rank                                    1                      1                      2                     2                      7
+mc_p95_rank                                   10                      4                      8                    10                     13
+mc_top5_pct                                 84.4                   98.9                   90.3                  72.5                    0.7
+mc_top10_pct                                95.3                  100.0                   97.3                  96.4                   76.9
+mc_role_top1_pct                           100.0                   80.4                   17.5                   2.1                   82.5
+
+[SAVED CSV] /Users/jameshui/스포츠 에이전트/MLB 관련 데이터/01_league_scan/step3_cws_2027_hidden_gem_scored_pool.csv (156 rows, 162 cols)
