@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>84승 팀의 착시, 277만 구에서 단 한 명의 투수를 건져 올리기까지 | KU-SDA</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F7F7F9;
+      --crimson: #A50034;
+      --crimson-soft: #FBF1F3;
+      --crimson-line: #E8C2CA;
+      --ink: #141414;
+      --body: #2B2F36;
+      --muted: #6E6E73;
+      --hairline: #E5E5EA;
+      --dark: #1E293B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--body);
+      line-height: 1.82;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Minimal KU-SDA Top Navigation */
+    header.site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .nav-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand .dot { color: var(--crimson); }
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-left: 10px;
+      padding-left: 10px;
+      border-left: 1px solid var(--hairline);
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links span.active { color: var(--crimson); }
+
+    /* Article Container */
+    main.article {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 56px 24px 96px;
+    }
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--crimson);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(28px, 4.2vw, 40px);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+    .subtitle {
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .byline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 14px 0;
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 32px;
+    }
+    .byline strong { color: var(--ink); }
+
+    figure.hero {
+      margin: 0 -48px 36px;
+    }
+    @media (max-width: 940px) {
+      figure.hero { margin: 0 0 32px; }
+    }
+    figure.hero img {
+      width: 100%;
+      display: block;
+      border-radius: 4px;
+    }
+    figure img {
+      width: 100%;
+      display: block;
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      background: #fff;
+    }
+    figure.chart {
+      margin: 34px -36px;
+    }
+    @media (max-width: 920px) {
+      figure.chart { margin: 28px 0; }
+    }
+    figure.form-preview {
+      max-width: 540px;
+      margin: 28px auto;
+    }
+    figcaption {
+      margin-top: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    p {
+      font-size: 16.5px;
+      margin-bottom: 20px;
+    }
+    p strong { color: var(--ink); font-weight: 700; }
+
+    h2 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 54px 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--ink);
+    }
+    h2 .sec-num {
+      color: var(--crimson);
+      margin-right: 6px;
+    }
+
+    ol.method-list, ul.check-list {
+      margin: 18px 0 26px 22px;
+      font-size: 15.8px;
+    }
+    ol.method-list li, ul.check-list li {
+      margin-bottom: 12px;
+      padding-left: 4px;
+    }
+
+    blockquote.pull {
+      margin: 32px 0;
+      padding: 20px 24px;
+      background: var(--crimson-soft);
+      border-left: 4px solid var(--crimson);
+      border-radius: 0 4px 4px 0;
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 26px 0 30px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+      line-height: 1.48;
+    }
+    thead th {
+      background: var(--dark);
+      color: #FFFFFF;
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 12px;
+      border-top: 2px solid var(--ink);
+    }
+    tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--hairline);
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) { background: #FAFAFC; }
+    tbody tr.highlight {
+      background: var(--crimson-soft);
+      font-weight: 600;
+    }
+    tbody tr.highlight td:first-child,
+    tbody tr.highlight td:nth-child(2) {
+      color: var(--crimson);
+      font-weight: 700;
+    }
+    td.num, th.num { text-align: center; white-space: nowrap; }
+
+    .method-box {
+      margin-top: 48px;
+      padding: 24px 26px;
+      background: var(--surface);
+      border-top: 2px solid var(--ink);
+      border-radius: 2px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+    .method-box h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .method-box a {
+      color: var(--crimson);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid var(--crimson-line);
+    }
+    .tags {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+    }
+    footer.site-footer {
+      border-top: 1px solid var(--hairline);
+      padding: 28px 24px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="nav-inner">
+      <div>
+        <a class="brand" href="https://ku-sda.com">SDA<span class="dot">.</span></a>
+        <span class="brand-sub">KOREA UNIVERSITY SPORTS DATA ANALYSIS</span>
+      </div>
+      <div class="nav-links">
+        <span>ABOUT</span>
+        <span class="active">MAGAZINE &amp; PROJECTS</span>
+        <span>ARCHIVE</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="article">
+    <div class="kicker">PROJECT · MLB SCOUTING</div>
+    <h1>84승 팀의 착시, 277만 구에서 단 한 명의 투수를 건져 올리기까지</h1>
+    <p class="subtitle">시카고 화이트삭스 2027 선수 영입 전략: MLB 매크로 트렌드, 도메인 적응 데이터 마이닝, 그리고 현직 스카우터와 완성한 프런트 스카우팅</p>
+
+    <div class="byline">
+      <span><strong>허창민</strong> · 고려대학교 스포츠 데이터 분석 학회 KU-SDA</span>
+      <span>2026년 12월 1일</span>
+      <span>읽는 시간 약 8분</span>
+    </div>
+
+    <figure class="hero">
+      <img src="hero_RateField_16x9.jpg" alt="시카고 화이트삭스 홈구장 Rate Field 전경" />
+      <figcaption>시카고 화이트삭스의 홈구장 Rate Field(구 Guaranteed Rate Field) 전경. 사진: Another Believer / Wikimedia Commons (CC BY-SA 4.0)</figcaption>
+    </figure>
+
+    <p>2024년 41승 121패로 메이저리그 현대 야구 역사상 최악의 패배 기록을 썼던 시카고 화이트삭스(Chicago White Sox)가 2026년 84승 78패를 거두며 포스트시즌 무대로 돌아왔다. 2년 만에 43승을 끌어올린 극적인 반등이었다. 겉으로 보면 리빌딩은 성공적으로 마무리된 것처럼 보였다.</p>
+
+    <p>그런데 2026년 화이트삭스의 순수 유니폼 투구 데이터(33명 · 1,440.2이닝 · 24,335구)를 열어젖히면 전혀 다른 그림이 튀어나온다. <strong>84승의 실체는 리그 5위 타선(776득점)과 +12 OAA의 탄탄한 중앙 내야 수비였다.</strong> 정작 마운드는 선발 소화 이닝 MLB 30위(674.2이닝), 불펜 투구 이닝 리그 최다 혹사(766.0이닝), 사구·폭투·보크 30위(170개), 포수 블로킹 30위(–23 BAA)라는 5중 병목에 갇혀 있었다. 설상가상으로 2026년 종료와 함께 FA로 440.2이닝(팀 이닝의 30.6%)이 빠져나가는데, 산하 트리플A(샬럿 나이츠) 44명 가운데 빅리그 번역 4관문을 통과하는 투수는 단 한 명도 없었다.</p>
+
+    <p>KU-SDA가 이번 프로젝트에서 던진 질문은 단순한 성적 순위 매기기가 아니었다. <strong>“중·소규모 페이롤 제약 아래, 2027년 화이트삭스가 외부 시장에서 반드시 잡아야 할 단 한 명의 투수와 외야 보완 카드는 누구인가?”</strong> 이 질문에 답하기 위해 우리는 2023–2026년 MLB 277만 구 전수 분석에서 출발해 구단 360° 진단, MLB와 트리플A를 하나의 저울 위에 올리는 무주관 데이터 마이닝, 그리고 현직 MLB 스카우터의 피드백을 반영한 1페이지 프런트 규격 스카우팅까지 전 과정을 하나의 파이프라인으로 연결했다.</p>
+
+    <h2><span class="sec-num">01</span>277만 구가 말해 준 현대 MLB 마운드의 생존 공식</h2>
+
+    <p>선수를 고르기 전에 먼저 확인해야 할 것은 <strong>‘지금 메이저리그에서 어떤 공이 살아남는가’</strong>다. 2023년부터 2026년까지 MLB 정규시즌과 포스트시즌 전수 2,770,079구(2,084 투수-시즌)를 집계해 보니, 지난 4년간 마운드 생태계는 뚜렷한 지각변동을 겪었다.</p>
+
+    <figure class="chart">
+      <img src="charts/fig1_mlb_pitch_ecosystem.png" alt="2023–2026 MLB 277만 구 투구 생태계 재편" />
+      <figcaption>그림 1. 2023–2026 MLB 277만 구 구종별 실점 억제 가치(RV/100, 좌)와 현대 마운드 3대 물리 메커니즘(우).</figcaption>
+    </figure>
+
+    <p>가장 극적인 변화는 <strong>단독 횡변화구의 몰락</strong>이다. 한때 리그를 풍미했던 슬라이더(+0.085 RV/100, <strong>–58.1%</strong>)와 스위퍼(+0.107, <strong>–48.3%</strong>)의 100구당 실점 억제 가치가 4년 만에 반토막 났다. 특히 하이 포심이나 종변화구 백업 없이 수평으로만 휘는 단독 평면 스위퍼는 <strong>–0.238 RV/100</strong>으로 오히려 실점을 유발하는 구종이 됐다.</p>
+
+    <p>반면 왕좌를 차지한 것은 타자의 어퍼스윙을 정면으로 부수는 두 축, <strong>실밥 비대칭 후류(SSW) 파워 싱커(+0.359, 94+ mph SSW 구간 +0.592)</strong>와 <strong>스플리터(+0.230, 헛스윙률 34.3% 리그 1위)</strong>였다. 투구 시퀀싱에서도 직전 구종과 같은 높이에 머물면 헛스윙률이 20.11%에 그치지만, 상하 시선을 흔드는 수직 이동을 걸면 <strong>35.98%</strong>로 치솟았다. 직구와의 구속차 역시 어중간한 6.5–8.5 mph 체인지업(+0.043)은 도태된 반면 10.5+ mph 이상 떨어지는 스플리터(+0.453)가 10배 넘는 가치를 만들어 냈다.</p>
+
+    <p>이 과정에서 연도 간 재현성이 없는 <strong>4대 노이즈 지표도 모델 입력에서 공식 배제</strong>했다. 표면 ERA(안정화 600 PA, 연도 간 r = 0.139)와 득점권 클러치 격차(r = +0.049, p = 0.18), 보더라인 Edge%(r = 0.000), 단독 Active Spin%(r = –0.010)은 예측력이 0에 수렴했다. 결정구 없이 구종 개수만 늘리면 오히려 기대 실점이 나빠지는 심슨의 역설(구종 1개당 xERA +0.108)도 실증했다. 반면 <strong>악성 구종(RV ≤ –0.5)을 20% 이상 덜어 낸 투수는 이듬해 평균자책점이 –0.93점 반등</strong>했다.</p>
+
+    <h2><span class="sec-num">02</span>84승 이면의 민낯: 화이트삭스 마운드 5중 병목과 440이닝 공백</h2>
+
+    <p>Step 1의 기준을 2026년 화이트삭스에 대조하자 표면 ERA 4.12(14위)가 <strong>BABIP .287과 잔루율(LOB%) 72.9%라는 행운 위에 서 있던 착시</strong>였음이 드러났다. 타석 가중 xERA는 4.23(19위), K–BB%는 12.42%(21위)로 리그 하위권이었고, 2026 포스트시즌 7경기(4승 3패)에서도 선발 조기 강판과 9이닝당 볼넷 4.35개, 스플리터 보유자 0명의 한계가 고스란히 노출됐다.</p>
+
+    <figure class="chart">
+      <img src="charts/fig2_cws_mound_5_bottlenecks.png" alt="2026 CWS 마운드 5중 병목과 2027 1,450 IP 이닝 수지" />
+      <figcaption>그림 2. 2026 시카고 화이트삭스 마운드의 MLB Top 10 대비 6대 결손(좌)과 2027 시즌 1,450 IP 이닝 수지·산하 AAA 감사(우).</figcaption>
+    </figure>
+
+    <p>내부 40인 로스터와 산하 AAA 샬럿 나이츠 44명을 전수 감사한 결과는 냉정했다. 션 버크(172.1 IP, xERA 3.78)·그랜트 테일러(2.97)·브라이언 허드슨(3.20) 등 신뢰할 수 있는 <strong>진짜 코어는 3명(325 IP)</strong>에 불과했고, 데이비드 샌들린(ERA 5.58 vs xERA 3.98)과 크리스 머피·노아 슐츠 같은 <strong>내부 $0 피칭랩 개조 자원(395 IP)</strong>과 보수 산정 자원(280 IP)을 모두 끌어모아도 가용 이닝은 970–1,010 IP에 머물렀다. 에릭 페디(141 IP)·션 뉴컴(90.1 IP) 등 <strong>FA 이탈분 440.2 IP</strong>를 메울 내부 AAA 4관문 통과자는 <strong>0명</strong>. 결국 외부 저연봉(≤$4.5M) 시장에서 <strong>440–480 IP 수혈</strong>이 2027년 생존의 전제 조건이었다.</p>
+
+    <h2><span class="sec-num">03</span>‘다중 AND 절벽(0명)’을 넘은 무주관 데이터 마이닝</h2>
+
+    <p>문제는 <strong>어떻게 MLB 투수와 트리플A 투수 1,213명을 왜곡 없이 하나의 저울 위에 올리느냐</strong>였다. 현장에서 흔히 쓰는 방식대로 구속 95+ mph, 종변화 15%+, 땅볼 46%+ 같은 다중 AND 하드 커트라인을 걸어 보니, Gate 2 생존자 925명이 <strong>251명 → 64명 → 16명 → 4명 → 가용 풀 0명</strong>으로 전멸하는 교집합 절벽이 벌어졌다. 실제로 최종 후보 3명이 모두 이 잣대에서 조기 탈락했다.</p>
+
+    <figure class="chart">
+      <img src="charts/fig3_funnel_and_domain_adaptation.png" alt="5-Gate 퍼널과 분산 보존형 AAA→MLB 도메인 적응" />
+      <figcaption>그림 3. 5-Gate 데이터 마이닝 퍼널 대 다중 AND 전멸 절벽(좌) 및 N = 419 콜업쌍 기반 분산 보존 도메인 적응 검증(우).</figcaption>
+    </figure>
+
+    <p>더 치명적인 통계적 함정은 <strong>AAA→MLB 변환 방식</strong>에 숨어 있었다. 2024–2026년 실제 빅리그 콜업 419쌍에 단순 OLS 회귀를 적용해 보니, 기울기가 상관계수만큼 압축되면서 <strong>Barrel%와 HardHit% 분산의 97.1%, 표면 ERA 분산의 94.1%가 증발</strong>해 버렸다. 이를 해결하기 위해 네 가지 수리 장치를 순서대로 결합했다.</p>
+
+    <ol class="method-list">
+      <li><strong>호크아이 물리 영점 보정 &amp; 분산 보존 도메인 적응</strong>: 동일 시즌 MLB·AAA 겸임 563쌍으로 물리 카메라 영점을 보정하고(구속 r = 0.953, 익스텐션 r = 0.981, 팔각도 r = 0.990), 콜업 419쌍의 1·2차 적률을 일치시켜 MLB 표준편차를 100% 보존한 뒤 전원에게 동일 1회 대칭 경험적 베이즈(EB) 수축을 적용했다.</li>
+      <li><strong>Out-of-Time 이중 지도학습</strong>: 순수 호크아이 물리 31변수만으로 Stuff+를 전이하는 <strong>Model A(미관측 2026 검증 R² = 0.7139, ρ = 0.8523)</strong>와 t년 20개 대칭 피처로 t+1년 본질 실점력을 예측하는 <strong>Model B(R² = 0.2929, Naive Lag-1 –0.1762 압도)</strong>를 분리 학습했다.</li>
+      <li><strong>주관 개입 0% 자동 가중치 &amp; GMM 역행 군집 소거</strong>: Model B의 |SHAP| 중요도와 화이트삭스의 실측 결손을 곱하자, 모델은 탈삼진 전환(36.8%)·땅볼 유도(16.5%)·구속차(9.7%)·헛스윙(9.2%) 결손을 스스로 포착했다. 구형 GMM(K = 4) 투영 결과 2026 CWS 이닝의 <strong>59.71%(831.3 IP)</strong>가 하위 2개 군집(C1·C3)에 편중돼 있었고, 최악 군집 C1 후보 162명을 자동 소거해 156명을 최종 생존시켰다.</li>
+      <li><strong>CWS 환경 보정 &amp; 0-1 정수계획법(ILP)</strong>: Rate Field(HR PF 104), 내야(+12 OAA), 포수 블로킹(–23 BAA)을 반영한 통합 TOPSIS(몬테카를로 1,000회 <strong>ρ = 0.9652</strong>) 위에서 보직 균형 0-1 ILP를 풀자, <strong>#1 Brandon White(SP) + #7 Wilber Dotel(Bulk) + #3 Yovanny Cruz(RP)</strong> 3인 조합(합산 $2.40M · 18년 보류 · 기대 2.96 WAR · 초과가치 +$21.24M)이 전역 최적해로 도출됐다.</li>
+    </ol>
+
+    <figure class="chart">
+      <img src="charts/fig4_model_shap_and_ilp.png" alt="Out-of-Time SHAP 자동 가중치와 TOPSIS·0-1 ILP 최적 3인" />
+      <figcaption>그림 4. Out-of-Time 이중 지도학습 자동 매칭 가중치(좌)와 무클리핑 TOPSIS Top 10 및 0-1 ILP 전역 최적 3인 포트폴리오(우).</figcaption>
+    </figure>
+
+    <h2><span class="sec-num">04</span>왜 모델 1위가 아니라 7위였는가: Wilber Dotel과 피칭랩 개조 설계</h2>
+
+    <p>여기까지가 수리적 최적화의 영역이었다면, 진짜 프런트오피스 스카우팅은 <strong>“3인 조합이 아니라 단 한 명의 최우선 타겟을 확정할 때”</strong> 시작된다. 단일 타겟 결정에서는 평균 점수가 1점 더 높은 선수보다 치명적 하방 리스크(Fatal Flaw)가 없는 선수가 이긴다.</p>
+
+    <figure class="chart">
+      <img src="charts/fig5_dotel_3to1_and_2080.png" alt="최종 3인→1인 압축 평가 및 Wilber Dotel 20-80 스카우팅 카드" />
+      <figcaption>그림 5. Step 3 최적 3인의 6대 검증축 압축 평가(좌)와 최종 단일 타겟 Wilber Dotel의 20–80 스카우팅 스케일 카드(우).</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>검증축</th>
+            <th>Wilber Dotel (최종 1인 · PIT)</th>
+            <th>Brandon White (탈락 · MIA)</th>
+            <th>Yovanny Cruz (탈락 · WSH)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>나이 · 경로</strong></td>
+            <td><strong>만 24세 · Buy-Low 트레이드</strong></td>
+            <td>만 26세 · Rule 5 Draft ($0.10M)</td>
+            <td>만 27세 · Buy-Low 트레이드</td>
+          </tr>
+          <tr class="highlight">
+            <td>MLB 실전 바닥</td>
+            <td>42.1 IP · FIP 3.22 · xERA 3.81</td>
+            <td>0.0 MLB IP (AAA ERA 6.11)</td>
+            <td>16.0 IP · ERA 5.06 (–0.17 fWAR)</td>
+          </tr>
+          <tr>
+            <td><strong>이닝 해갈력</strong></td>
+            <td><strong>합산 78.1 IP (7 GS · 벌크/스윙맨)</strong></td>
+            <td>합산 72.2 IP (AAA 16 GS)</td>
+            <td>합산 58.2 IP (0 GS · 1.06 IP/G)</td>
+          </tr>
+          <tr>
+            <td><strong>구장 · 내야 궁합</strong></td>
+            <td><strong>MLB GB% 46.3% · HR/9 0.64</strong></td>
+            <td>GB% 35.3% · HR/9 1.73 (충돌)</td>
+            <td>MLB GB% 34.1% · HR/9 1.13</td>
+          </tr>
+          <tr>
+            <td><strong>포수(–23 BAA) 보호</strong></td>
+            <td><strong>BB% 8.8% · HBP+WP 1.05 · 주자억제 +0.30</strong></td>
+            <td>BB% 7.5% · HBP+WP 1.91</td>
+            <td>BB% 12.9% · HBP+WP 4.18 (충돌)</td>
+          </tr>
+          <tr class="highlight">
+            <td>로스터 안전장치</td>
+            <td>$0.80M · 6년 보류 · 잔여 옵션 2년</td>
+            <td>옵션 0 (룰5 187일 26인 고정)</td>
+            <td>$0.80M · 6년 보류 · 옵션 2년</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>TOPSIS 1위 Brandon White는 빅리그 이닝 0과 AAA 피홈런(1.73/9), 그리고 룰5 드래프트 187일 26인 강제 고정 규정이 Rate Field(HR PF 104)와 정면 충돌한다. 3위 Yovanny Cruz는 1이닝 전용 불펜에 높은 볼넷(12.9%)·폭투(4.18)가 화이트삭스 포수 블로킹 꼴찌 약점을 그대로 건드린다. 반면 만 24세 우완 <strong>Wilber Dotel(PIT)</strong>은 피츠버그의 선발 5자리 포화(Skenes·Jones·Keller·Chandler·Ashcraft) 탓에 빅리그 42.1이닝 <strong>FIP 3.22(상위 15.4%)</strong>를 찍고도 시즌 중 5회나 마이너 옵션을 왕복한 전형적 시장 비효율(Market Arbitrage) 매물이다. 표면 ERA 4.46과의 –1.24점 괴리는 리그 하위 8.9%였던 잔루 불운(LOB% 63.2%)과 BABIP .320 때문이었다.</p>
+
+    <figure class="chart">
+      <img src="charts/fig6_dotel_ssw_and_remodel.png" alt="Wilber Dotel 6구종 SSW 해부와 2027 CWS 피칭랩 볼배합 재설계" />
+      <figcaption>그림 6. Wilber Dotel의 6구종 SSW 무브먼트 프로파일(좌), 좌·우타자 역스플릿 진단(우상), 2027 CWS 피칭랩 볼배합 처방(우하).</figcaption>
+    </figure>
+
+    <p>트래킹을 한 겹 더 벗겨 내자 피칭랩이 즉각 돈을 벌 수 있는 두 가지 미시 발견이 나왔다. 첫째, Dotel은 좌타자 상대로는 <strong>피OPS .501 · 피홈런 0개 · K% 29.6%</strong>의 특급 킬러였으나, 우타자에게는 직선 포심 편중(45.3%) 탓에 피OPS .875(피홈런 3개 전부)를 허용했다. 정작 암사이드 +13.6인치 런을 지닌 <strong>97.1 mph 파워 싱커는 1.8%(13구)만 봉인</strong>돼 있었다. 우타자 포심을 20%로 줄이고 미개봉 싱커(25%)와 <strong>+75분(–43.1°) SSW 슬라이더(30%, Stuff+ 111.5, xwOBA .197)</strong>를 전면 배치하면 19.0인치 동서 터널이 열린다.</p>
+
+    <p>둘째, AAA 3D 릴리스 좌표 대조에서 스플리터(1,250 rpm · AAA Whiff 34.8%) 투구 시에만 팔각도가 포심(38.5°) 대비 33.1°로 <strong>–5.4° 주저앉는 팁핑</strong>이 포착됐다. 팔각도 교정 후 좌타자 결정구(20%)로 격상하고 구속차 없는 체인지업(Stuff+ 84.2)을 즉시 폐기하면, 화이트삭스 내야(+12 OAA)와 결합해 <strong>기대 실점이 –0.32 ~ –0.45 RA9 추가 감축</strong>된다.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>2027 시나리오 (SDA Projection)</th>
+            <th>보직 설계</th>
+            <th class="num">목표 IP</th>
+            <th class="num">ERA / FIP</th>
+            <th class="num">K / BB / GB%</th>
+            <th class="num">기대 WAR</th>
+            <th class="num">초과가치 ($0.8M 대비)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>보수 바닥 (25%ile)</strong></td>
+            <td>추격 · 멀티이닝 롱릴리프</td>
+            <td class="num">65.0 IP</td>
+            <td class="num">4.18 / 3.95</td>
+            <td class="num">21.0 / 9.2 / 45.0%</td>
+            <td class="num">+0.65</td>
+            <td class="num">+$4.4M (옵션 2년)</td>
+          </tr>
+          <tr class="highlight">
+            <td>기준안 (Baseline)</td>
+            <td>멀티이닝 벌크 + 스팟 선발(6–8 GS)</td>
+            <td class="num">90.0 IP</td>
+            <td class="num">3.84 / 3.58</td>
+            <td class="num">23.2 / 8.5 / 48.5%</td>
+            <td class="num">+1.25</td>
+            <td class="num">+$9.2M (+5년 보류)</td>
+          </tr>
+          <tr>
+            <td><strong>상방 (Upside)</strong></td>
+            <td>우타 싱커 안착 후 4–5선발(14+ GS)</td>
+            <td class="num">110.0 IP</td>
+            <td class="num">3.68 / 3.45</td>
+            <td class="num">24.5 / 8.0 / 50.5%</td>
+            <td class="num">+1.65</td>
+            <td class="num">+$12.4M (코어 전환)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2><span class="sec-num">05</span>외야의 빈틈(Tyrone Taylor)과 현직 MLB 스카우터가 알려 준 ‘마지막 한 장’</h2>
+
+    <p>타선에서는 화이트삭스 내부 외야 핵심 3인(안토나치·피터스·몽고메리)의 평균 배럴 비율이 <strong>4.96%(비교군 8.03%)</strong>에 그쳤고, 좌익수 수비가 919이닝 <strong>–7 OAA</strong>로 뚜렷한 구멍을 보였다. 이를 메울 단기 보완 카드로 평가한 <strong>Tyrone Taylor(OF)</strong>는 2026년 삼진율을 22.3% → 17.0%로 줄이며 배럴 <strong>8.7%</strong>, <strong>wRC+ 127</strong>, <strong>좌익수 +3 OAA</strong>(주력 29.2 ft/s · 송구 89.9 mph)로 반등했다. 다만 241 PA 소표본과 낮은 볼넷률(5.8%)을 감안해 2027년 보수 예측(<strong>wRC+ 88 · 0.7 WAR</strong>) 기준 <strong>1년 저보장 계약(LF 순환·대타·대수비)</strong>으로만 접근하는 규율을 세웠다.</p>
+
+    <p>프로젝트의 마지막 퍼즐은 <strong>현직 MLB(애리조나 다이아몬드백스) 스카우터와의 커피챗</strong>에서 완성됐다. 실제 프런트 의사결정 회의에서는 24쪽 수리 보고서가 아니라, 한 장 안에 현재·미래 20–80 툴, A1~D 역할 확률 배분(합계 10점), 메디컬·인성·추천 여부가 압축된 카드가 작동한다는 피드백이었다.</p>
+
+    <figure class="form-preview">
+      <img src="assets/front_office_1p_form.png" alt="현직 MLB 스카우터 피드백 반영 1페이지 프런트 표준 스카우팅 양식" />
+      <figcaption>그림 7. 현직 MLB 스카우터 피드백을 반영해 제작한 투수·야수 공용 1페이지 프런트 표준 스카우팅 빈 양식.</figcaption>
+    </figure>
+
+    <p>이를 반영해 공개 데이터 잠정치와 현장 스카우트 검증 칸을 분리한 1페이지 표준 양식을 제작했고, 오퍼 전 반드시 통과해야 할 <strong>6대 현장 실사 체크리스트</strong>를 선행 조건으로 못 박았다.</p>
+
+    <ul class="check-list">
+      <li><strong>Wilber Dotel 5대 실사</strong>: ① 스플리터 팔각도 저하(–5.4°) 타석 식별 여부 고속카메라 점검 ② 우타자 몸쪽 투구 공격성 라이브 영상 확인 ③ 35–65구 멀티이닝 스태미나 ④ 2026년 6월 우측 광배근 염좌(15일 IL) MRI 열람 및 85–110 IP 캡 ⑤ 5회 셔틀 속 멘탈 및 싱커 증량 수용성 확인.</li>
+      <li><strong>Tyrone Taylor 1대 실사</strong>: ⑥ 2026년 241 PA 컨택·배럴 반등 스윙 지속성 및 5.8% 볼넷률 보완 가능성 점검.</li>
+    </ul>
+
+    <blockquote class="pull">
+      “Wilber Dotel과 Tyrone Taylor는 표면 성적이 가장 화려한 스타가 아니라, 현대 MLB의 물리 트렌드 · 화이트삭스의 5중 결손 · 무주관 도메인 적응 검증 · 저비용 로스터 유연성이라는 네 가지 교집합을 동시에 통과한 현실형 영입 우선순위다.”
+    </blockquote>
+
+    <p>데이터 분석의 진짜 가치는 모델의 R²를 소수점 넷째 자리까지 끌어올리는 데서 끝나지 않는다. 그 숫자가 구장 파크팩터, 포수 블로킹, 룰5 규정, 메디컬 실사, 그리고 스카우터의 1페이지 보고서와 만났을 때 비로소 구단을 움직이는 의사결정이 된다.</p>
+
+    <div class="method-box">
+      <h3>프로젝트 공개 자료 및 재현 경로</h3>
+      <p style="font-size:14px; margin-bottom:8px;"><strong>분석 데이터</strong>: MLB Statcast 2023–2026 전수(2,770,079구 · 2,084 투수-시즌) · MiLB AAA Statcast 2025–2026(830명 · 샬럿 44명) · FanGraphs · 40인 로스터/트랜잭션 전수.</p>
+      <p style="font-size:14px; margin-bottom:8px;"><strong>GitHub 공개 저장소</strong>: <a href="https://github.com/jameshui0228/mlb-white-sox-scouting" target="_blank" rel="noopener">github.com/jameshui0228/mlb-white-sox-scouting</a> (<code>python3 scripts/portfolio_demo.py</code> 실행으로 외부 패키지·API 키 없이 즉시 검증 가능)</p>
+      <p style="font-size:13.5px; margin-bottom:0;"><strong>해석 유의사항</strong>: 본 프로젝트의 20–80 등급과 역할 확률은 공개 데이터 기반 1차 정량 스크리닝 잠정치이며, 실제 구단 영입 자문이 아닙니다. 최종 의사결정 전에는 반드시 영상·메디컬·인성 현장 실사가 병행되어야 합니다.</p>
+    </div>
+
+    <div class="tags">
+      <span class="tag">#MLB</span>
+      <span class="tag">#시카고화이트삭스</span>
+      <span class="tag">#스카우팅</span>
+      <span class="tag">#Statcast</span>
+      <span class="tag">#데이터마이닝</span>
+      <span class="tag">#WilberDotel</span>
+      <span class="tag">#TyroneTaylor</span>
+      <span class="tag">#SSW</span>
+      <span class="tag">#KU-SDA</span>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    © 2026 고려대학교 스포츠 데이터 분석 학회 KU-SDA · ku-sda.com
+  </footer>
+</body>
+</html>

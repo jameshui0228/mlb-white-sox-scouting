@@ -2,9 +2,9 @@
 
 **Connecting 2.77M-pitch league trends, MLB+AAA domain-adapted screening, and front-office scouting dossiers.**
 
-Completed in November 2026 ([SDA](https://ku-sda.com) & NON-PRO LOG). Candidate evaluations, contract estimates, and `20–80` grades are public-data analytical assessments, not official club advice.
+Completed in November–December 2026 ([SDA](https://ku-sda.com) & NON-PRO LOG). Candidate evaluations, contract estimates, and `20–80` grades are public-data analytical assessments, not official club advice.
 
-[5-Page Executive Brief (PDF)](reports/executive_scouting_brief_5p.pdf) · [Wilber Dotel Pitcher Dossier](reports/cws_pitcher_wilber_dotel_dossier.md) · [Tyrone Taylor Outfield Report (PDF)](reports/cws_outfielder_tyrone_taylor_scouting.pdf) · [1-Page Blank Scouting Form (PDF)](templates/front_office_1p_scouting_form_blank.pdf) · [한국어](README.ko.md)
+[Integrated Strategy Report (PDF)](reports/cws_2027_acquisition_strategy_integrated_report.pdf) · [15-Min Presentation (PPTX)](presentation_and_magazine/시카고_화이트삭스_2027_스카우팅_15분발표.pptx) · [KU-SDA Magazine Feature (KR)](presentation_and_magazine/KU_SDA_매거진_원고_시카고화이트삭스_스카우팅.md) · [5-Page Executive Brief (PDF)](reports/executive_scouting_brief_5p.pdf) · [Wilber Dotel Dossier](reports/cws_pitcher_wilber_dotel_dossier.md) · [한국어](README.ko.md)
 
 ## At a Glance
 
@@ -50,6 +50,9 @@ python3 scripts/portfolio_demo.py
 
 | Category | File | Description |
 |---|---|---|
+| **Integrated Strategy Report** | [`reports/cws_2027_acquisition_strategy_integrated_report.pdf`](reports/cws_2027_acquisition_strategy_integrated_report.pdf) | Unified end-to-end report consolidating MLB macro trends, CWS mound diagnosis, mining funnel, and Wilber Dotel scouting dossier |
+| **15-Min Presentation & Script** | [`presentation_and_magazine/시카고_화이트삭스_2027_스카우팅_15분발표.pptx`](presentation_and_magazine/시카고_화이트삭스_2027_스카우팅_15분발표.pptx) · [Cue Sheet (MD)](presentation_and_magazine/발표대본_15분_큐시트.md) | 15-minute live presentation deck and timed speaker cue sheet |
+| **KU-SDA Magazine Package** | [`presentation_and_magazine/KU_SDA_매거진_원고_시카고화이트삭스_스카우팅.md`](presentation_and_magazine/KU_SDA_매거진_원고_시카고화이트삭스_스카우팅.md) · [Web Preview (HTML)](presentation_and_magazine/KU_SDA_매거진_웹프리뷰_시카고화이트삭스.html) · [Card Copy](presentation_and_magazine/KU_SDA_웹업로드_카드요약_및_홍보카피.md) | Publication-ready `ku-sda.com` long-form editorial feature, browser preview, Rate Field hero image, and editorial PNG/SVG charts |
 | **Executive Summary** | [`reports/executive_scouting_brief_5p.pdf`](reports/executive_scouting_brief_5p.pdf) | 5-page visual brief prepared for MLB scout coffee chat (SDA → MLB Trends → CWS Targets) |
 | **MLB Macro Trends** | [`reports/mlb_pitching_trends_2023_2026.pdf`](reports/mlb_pitching_trends_2023_2026.pdf) · [`.md`](reports/mlb_pitching_trends_2023_2026.md) | 2023–2026 Statcast pitching trend study (`2.77M` pitches) |
 | **MLB Hitting Trends** | [`reports/mlb_hitting_trends.pdf`](reports/mlb_hitting_trends.pdf) | MLB offensive trend & roster-construction study |
